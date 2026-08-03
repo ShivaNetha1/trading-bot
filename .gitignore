@@ -1,0 +1,37 @@
+# Environment variables
+.env
+
+# Log files
+logs/*
+*.log
+!logs/
+!logs/trading_bot.log
+!logs/market_order.log
+!logs/limit_order.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/

@@ -1,0 +1,431 @@
+2026-08-03 16:01:07 | INFO     | trading_bot.cli | ORDER REQUEST: {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': '0.001', 'price': None}
+2026-08-03 16:01:07 | INFO     | trading_bot.orders | Preparing MARKET order – symbol=BTCUSDT, side=BUY, quantity=0.001
+2026-08-03 16:01:07 | DEBUG    | trading_bot.orders | MARKET order payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': 0.001}
+2026-08-03 16:01:08 | ERROR    | trading_bot.client | Failed to initialize Binance client: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 99, in initialize_binance_client
+    _client = ClientClass(
+              ^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 300, in __init__
+    self.ping()
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 526, in ping
+    return self._get('ping', version=self.PRIVATE_API_VERSION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 371, in _get
+    return self._request_api('get', path, signed, version, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 334, in _request_api
+    return self._request(method, uri, signed, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 314, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 602, in get
+    return self.request("GET", url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+2026-08-03 16:01:08 | ERROR    | trading_bot.cli | Order failed: Unexpected error while initializing Binance client: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+PermissionError: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 486, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 99, in initialize_binance_client
+    _client = ClientClass(
+              ^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 300, in __init__
+    self.ping()
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 526, in ping
+    return self._get('ping', version=self.PRIVATE_API_VERSION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 371, in _get
+    return self._request_api('get', path, signed, version, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 334, in _request_api
+    return self._request(method, uri, signed, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 314, in _request
+    self.response = getattr(self.session, method)(uri, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 602, in get
+    return self.request("GET", url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\requests\adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 136, in main
+    response = execute_order(request)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 110, in execute_order
+    return place_market_order(
+           ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\orders.py", line 173, in place_market_order
+    initialize_binance_client(config)
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 146, in initialize_binance_client
+    raise OrderPlacementError(
+bot.exceptions.OrderPlacementError: Unexpected error while initializing Binance client: HTTPSConnectionPool(host='testnet.binance.vision', port=443): Max retries exceeded with url: /api/v3/ping (Caused by NewConnectionError("HTTPSConnection(host='testnet.binance.vision', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"))
+2026-08-03 16:02:10 | INFO     | trading_bot.cli | ORDER REQUEST: {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': '0.001', 'price': None}
+2026-08-03 16:02:10 | INFO     | trading_bot.orders | Preparing MARKET order – symbol=BTCUSDT, side=BUY, quantity=0.001
+2026-08-03 16:02:10 | DEBUG    | trading_bot.orders | MARKET order payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': 0.001}
+2026-08-03 16:02:12 | INFO     | trading_bot.client | Binance Futures client initialized successfully (testnet).
+2026-08-03 16:02:12 | DEBUG    | trading_bot.client | Sending MARKET order payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-08-03 16:02:12 | INFO     | trading_bot.client | MARKET order response: {'orderId': 27777642927, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': '9GatHqWjb6cncrpLQbVnQN', 'price': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1785753134321}
+2026-08-03 16:02:12 | INFO     | trading_bot.orders | MARKET order succeeded – orderId=27777642927
+2026-08-03 16:02:12 | DEBUG    | trading_bot.orders | Parsed order response: {'orderId': 27777642927, 'status': 'NEW', 'executedQty': '0.0000', 'avgPrice': '0', 'symbol': 'BTCUSDT', 'type': 'MARKET', 'side': 'BUY'}
+2026-08-03 16:02:12 | INFO     | trading_bot.cli | ORDER RESPONSE: {'orderId': 27777642927, 'status': 'NEW', 'executedQty': '0.0000', 'avgPrice': '0', 'symbol': 'BTCUSDT', 'type': 'MARKET', 'side': 'BUY'}
+2026-08-03 16:02:40 | INFO     | trading_bot.cli | ORDER REQUEST: {'symbol': 'BTCUSDT', 'side': 'SELL', 'order_type': 'LIMIT', 'quantity': '0.001', 'price': '200000'}
+2026-08-03 16:02:40 | INFO     | trading_bot.orders | Preparing LIMIT order – symbol=BTCUSDT, side=SELL, quantity=0.001, price=200000.0
+2026-08-03 16:02:40 | DEBUG    | trading_bot.orders | LIMIT order payload: {'symbol': 'BTCUSDT', 'side': 'SELL', 'quantity': 0.001, 'price': 200000.0}
+2026-08-03 16:02:41 | INFO     | trading_bot.client | Binance Futures client initialized successfully (testnet).
+2026-08-03 16:02:41 | DEBUG    | trading_bot.client | Sending LIMIT order payload: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'timeInForce': 'GTC', 'quantity': 0.001, 'price': 200000.0}
+2026-08-03 16:02:42 | INFO     | trading_bot.client | LIMIT order response: {'orderId': 27777643436, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'SIIgXF8NgO7NM9KO2GgYYV', 'price': '200000.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'SELL', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1785753164003}
+2026-08-03 16:02:42 | INFO     | trading_bot.orders | LIMIT order succeeded – orderId=27777643436
+2026-08-03 16:02:42 | DEBUG    | trading_bot.orders | Parsed order response: {'orderId': 27777643436, 'status': 'NEW', 'executedQty': '0.0000', 'avgPrice': '0', 'symbol': 'BTCUSDT', 'type': 'LIMIT', 'side': 'SELL'}
+2026-08-03 16:02:42 | INFO     | trading_bot.cli | ORDER RESPONSE: {'orderId': 27777643436, 'status': 'NEW', 'executedQty': '0.0000', 'avgPrice': '0', 'symbol': 'BTCUSDT', 'type': 'LIMIT', 'side': 'SELL'}
+2026-08-03 16:02:54 | ERROR    | trading_bot.cli | Order failed: Validation error for 'quantity': Quantity must be a valid floating-point number.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 100, in validate_quantity
+    quantity = float(quantity_str)
+               ^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'abc'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 69, in validate_args
+    validate_quantity(quantity)
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 102, in validate_quantity
+    raise ValidationError(
+bot.exceptions.ValidationError: Validation error for 'quantity': Quantity must be a valid floating-point number.
+2026-08-03 16:02:55 | ERROR    | trading_bot.cli | Order failed: Validation error for 'price': Price is required for limit orders.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 72, in validate_args
+    validate_price(price, order_type=order_type)
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 139, in validate_price
+    raise ValidationError("price", "Price is required for limit orders.")
+bot.exceptions.ValidationError: Validation error for 'price': Price is required for limit orders.
+2026-08-03 16:02:55 | ERROR    | trading_bot.cli | Order failed: Validation error for 'side': Side must be either 'BUY' or 'SELL'.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 67, in validate_args
+    side = validate_side(args.side.strip())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 57, in validate_side
+    raise ValidationError("side", "Side must be either 'BUY' or 'SELL'.")
+bot.exceptions.ValidationError: Validation error for 'side': Side must be either 'BUY' or 'SELL'.
+2026-08-03 16:02:55 | ERROR    | trading_bot.cli | Order failed: Validation error for 'quantity': Quantity must be greater than zero.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 69, in validate_args
+    validate_quantity(quantity)
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 107, in validate_quantity
+    raise ValidationError("quantity", "Quantity must be greater than zero.")
+bot.exceptions.ValidationError: Validation error for 'quantity': Quantity must be greater than zero.
+2026-08-03 16:03:05 | ERROR    | trading_bot.cli | Order failed: Validation error for 'symbol': Symbol must not be empty.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 66, in validate_args
+    symbol = validate_symbol(args.symbol.strip())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 31, in validate_symbol
+    raise ValidationError("symbol", "Symbol must not be empty.")
+bot.exceptions.ValidationError: Validation error for 'symbol': Symbol must not be empty.
+2026-08-03 16:03:40 | INFO     | trading_bot.cli | ORDER REQUEST: {'symbol': 'NOTREALUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': '0.001', 'price': None}
+2026-08-03 16:03:40 | INFO     | trading_bot.orders | Preparing MARKET order – symbol=NOTREALUSDT, side=BUY, quantity=0.001
+2026-08-03 16:03:40 | DEBUG    | trading_bot.orders | MARKET order payload: {'symbol': 'NOTREALUSDT', 'side': 'BUY', 'quantity': 0.001}
+2026-08-03 16:03:41 | INFO     | trading_bot.client | Binance Futures client initialized successfully (testnet).
+2026-08-03 16:03:41 | DEBUG    | trading_bot.client | Sending MARKET order payload: {'symbol': 'NOTREALUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-08-03 16:03:42 | ERROR    | trading_bot.client | MARKET order failed: APIError(code=-1121): Invalid symbol.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 246, in place_market_order
+    response = client.futures_create_order(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 5800, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 339, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 315, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 324, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1121): Invalid symbol.
+2026-08-03 16:03:42 | ERROR    | trading_bot.cli | Order failed: Binance API error -1121: Invalid symbol.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 246, in place_market_order
+    response = client.futures_create_order(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 5800, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 339, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 315, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 324, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1121): Invalid symbol.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 136, in main
+    response = execute_order(request)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 110, in execute_order
+    return place_market_order(
+           ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\orders.py", line 175, in place_market_order
+    raw_response = client_place_market_order(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 251, in place_market_order
+    _handle_binance_exception(exc)
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 187, in _handle_binance_exception
+    raise OrderPlacementError(
+bot.exceptions.OrderPlacementError: Binance API error -1121: Invalid symbol.
+2026-08-03 16:03:59 | ERROR    | trading_bot.cli | Order failed: Validation error for 'side': Side must be either 'BUY' or 'SELL'.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 67, in validate_args
+    side = validate_side(args.side.strip())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 57, in validate_side
+    raise ValidationError("side", "Side must be either 'BUY' or 'SELL'.")
+bot.exceptions.ValidationError: Validation error for 'side': Side must be either 'BUY' or 'SELL'.
+2026-08-03 16:04:02 | INFO     | trading_bot.cli | ORDER REQUEST: {'symbol': 'NOTREALUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': '0.001', 'price': None}
+2026-08-03 16:04:02 | INFO     | trading_bot.orders | Preparing MARKET order – symbol=NOTREALUSDT, side=BUY, quantity=0.001
+2026-08-03 16:04:02 | DEBUG    | trading_bot.orders | MARKET order payload: {'symbol': 'NOTREALUSDT', 'side': 'BUY', 'quantity': 0.001}
+2026-08-03 16:04:03 | INFO     | trading_bot.client | Binance Futures client initialized successfully (testnet).
+2026-08-03 16:04:03 | DEBUG    | trading_bot.client | Sending MARKET order payload: {'symbol': 'NOTREALUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-08-03 16:04:03 | ERROR    | trading_bot.client | MARKET order failed: APIError(code=-1121): Invalid symbol.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 246, in place_market_order
+    response = client.futures_create_order(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 5800, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 339, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 315, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 324, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1121): Invalid symbol.
+2026-08-03 16:04:03 | ERROR    | trading_bot.cli | Order failed: Binance API error -1121: Invalid symbol.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 246, in place_market_order
+    response = client.futures_create_order(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 5800, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 339, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 315, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\venv\Lib\site-packages\binance\client.py", line 324, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1121): Invalid symbol.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 136, in main
+    response = execute_order(request)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 110, in execute_order
+    return place_market_order(
+           ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\orders.py", line 175, in place_market_order
+    raw_response = client_place_market_order(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 251, in place_market_order
+    _handle_binance_exception(exc)
+  File "S:\10k\prime trade\trading_bot\bot\client.py", line 187, in _handle_binance_exception
+    raise OrderPlacementError(
+bot.exceptions.OrderPlacementError: Binance API error -1121: Invalid symbol.
+2026-08-03 16:04:13 | ERROR    | trading_bot.cli | Order failed: Validation error for 'quantity': Quantity must be a valid floating-point number.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 100, in validate_quantity
+    quantity = float(quantity_str)
+               ^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'abc'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 69, in validate_args
+    validate_quantity(quantity)
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 102, in validate_quantity
+    raise ValidationError(
+bot.exceptions.ValidationError: Validation error for 'quantity': Quantity must be a valid floating-point number.
+2026-08-03 16:04:13 | ERROR    | trading_bot.cli | Order failed: Validation error for 'quantity': Quantity must be greater than zero.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 69, in validate_args
+    validate_quantity(quantity)
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 107, in validate_quantity
+    raise ValidationError("quantity", "Quantity must be greater than zero.")
+bot.exceptions.ValidationError: Validation error for 'quantity': Quantity must be greater than zero.
+2026-08-03 16:04:13 | ERROR    | trading_bot.cli | Order failed: Validation error for 'symbol': Symbol must not be empty.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 66, in validate_args
+    symbol = validate_symbol(args.symbol.strip())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 31, in validate_symbol
+    raise ValidationError("symbol", "Symbol must not be empty.")
+bot.exceptions.ValidationError: Validation error for 'symbol': Symbol must not be empty.
+2026-08-03 16:04:13 | ERROR    | trading_bot.cli | Order failed: Validation error for 'price': Price is required for limit orders.
+Traceback (most recent call last):
+  File "S:\10k\prime trade\trading_bot\cli.py", line 132, in main
+    request = validate_args(args)
+              ^^^^^^^^^^^^^^^^^^^
+  File "S:\10k\prime trade\trading_bot\cli.py", line 72, in validate_args
+    validate_price(price, order_type=order_type)
+  File "S:\10k\prime trade\trading_bot\bot\validators.py", line 139, in validate_price
+    raise ValidationError("price", "Price is required for limit orders.")
+bot.exceptions.ValidationError: Validation error for 'price': Price is required for limit orders.
+2026-08-03 16:06:54 | INFO     | trading_bot.cli | ORDER REQUEST: {'symbol': 'BTCUSDT', 'side': 'BUY', 'order_type': 'MARKET', 'quantity': '0.001', 'price': None}
+2026-08-03 16:06:54 | INFO     | trading_bot.orders | Preparing MARKET order – symbol=BTCUSDT, side=BUY, quantity=0.001
+2026-08-03 16:06:54 | DEBUG    | trading_bot.orders | MARKET order payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'quantity': 0.001}
+2026-08-03 16:06:55 | INFO     | trading_bot.client | Binance Futures client initialized successfully (testnet).
+2026-08-03 16:06:55 | DEBUG    | trading_bot.client | Sending MARKET order payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'newOrderRespType': 'RESULT'}
+2026-08-03 16:06:55 | INFO     | trading_bot.client | MARKET order response: {'orderId': 27777647891, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'clientOrderId': 'NwWou8CslkQ9kQV9wdeWGS', 'price': '0.00', 'origQty': '0.0010', 'executedQty': '0.0010', 'cumQty': '0.0010', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1785753417248}
+2026-08-03 16:06:55 | INFO     | trading_bot.orders | MARKET order succeeded – orderId=27777647891
+2026-08-03 16:06:55 | DEBUG    | trading_bot.orders | Parsed order response: {'orderId': 27777647891, 'status': 'FILLED', 'executedQty': '0.0010', 'avgPrice': '0', 'symbol': 'BTCUSDT', 'type': 'MARKET', 'side': 'BUY'}
+2026-08-03 16:06:55 | INFO     | trading_bot.cli | ORDER RESPONSE: {'orderId': 27777647891, 'status': 'FILLED', 'executedQty': '0.0010', 'avgPrice': '0', 'symbol': 'BTCUSDT', 'type': 'MARKET', 'side': 'BUY'}
